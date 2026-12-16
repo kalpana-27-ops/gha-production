@@ -1,0 +1,15 @@
+# this is a sample pipeline
+name: Sample CI
+on: push
+permissions: read
+env:
+  APP_NAME: Sample_app
+concurrency:
+  group: ci-${{ github.ref}}
+  cancel-in-progress: true
+jobs:
+  sample pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: this is a demo pipeline
+        run: echo "This is Demo Pipeline"
