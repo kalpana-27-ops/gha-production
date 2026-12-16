@@ -9,7 +9,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   sample pipeline:
-    runs-on: ubuntu-latest
-    steps:
-      - name: this is a demo pipeline
-        run: echo "This is Demo Pipeline"
+  env:
+    APP_NAME: JOB_level
+  runs-on: ubuntu-latest
+  steps:
+     - name: This is demo pipeline
+       run: echo " Checking $APP_NAME" 
