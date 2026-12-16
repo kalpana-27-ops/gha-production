@@ -1,6 +1,8 @@
 name: Sample CI
 
-on: push
+on:
+  push:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,5 +18,11 @@ jobs:
   sample-pipeline:
     runs-on: ubuntu-latest
     steps:
-      - name: This is demo pipeline
-        run: echo "Checking $APP_NAME"
+      - name: Show start
+        run: echo "Starting check for $APP_NAME"
+
+      - name: Simulate a long-running job
+        run: sleep 60
+
+      - name: Show completion
+        run: echo "Finished check for $APP_NAME"
