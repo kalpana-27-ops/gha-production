@@ -1,0 +1,10 @@
+name: PR_demo
+on: 
+  pull_request:
+    branches: [main , "feature/**"]
+jobs:
+  pr_demo_pipeline:
+    runs-on: windows-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v5
