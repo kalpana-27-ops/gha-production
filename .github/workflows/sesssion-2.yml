@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Show start
-        run: echo "Starting check for $APP_NAME"
+        run: echo "START run $GITHUB_RUN_NUMBER (ID $GITHUB_RUN_ID)"
 
       - name: Simulate a long-running job
         run: sleep 60
 
       - name: Show completion
-        run: echo "Finished check for $APP_NAME"
+        run: echo "FINISHED run $GITHUB_RUN_NUMBER (ID $GITHUB_RUN_ID)"
