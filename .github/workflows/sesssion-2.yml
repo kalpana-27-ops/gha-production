@@ -1,8 +1,15 @@
 name: Sample CI
 
 on:
-  push:
   workflow_dispatch:
+    inputs:
+      deployment_target:
+        description: "Choose a demo target"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
 
 permissions:
   contents: read
@@ -12,17 +19,11 @@ env:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   sample-pipeline:
     runs-on: ubuntu-latest
     steps:
       - name: Show start
-        run: echo "START run $GITHUB_RUN_NUMBER (ID $GITHUB_RUN_ID)"
-
-      - name: Simulate a long-running job
-        run: sleep 60
-
-      - name: Show completion
-        run: echo "FINISHED run $GITHUB_RUN_NUMBER (ID $GITHUB_RUN_ID)"
+        run: echo "Checking $APP_NAME"
